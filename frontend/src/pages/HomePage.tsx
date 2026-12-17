@@ -103,23 +103,13 @@ export function HomePage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-[2rem] border border-zinc-200/70 bg-gradient-to-br from-white via-white to-brand-50/80 p-5 shadow-panel sm:p-8 lg:p-10 dark:border-white/10 dark:from-zinc-900/85 dark:via-zinc-900/75 dark:to-zinc-900/40">
-        <div
-          className="bg-dot-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_72%)] dark:opacity-20"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-brand-200/60 blur-3xl dark:bg-brand-900/25"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-40 left-1/3 h-72 w-72 rounded-full bg-indigo-200/50 blur-3xl dark:bg-indigo-900/15"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-600 via-rose-400 to-amber-300"
-          aria-hidden="true"
-        />
+      <section className="relative overflow-clip rounded-[2rem] border border-zinc-200/70 bg-gradient-to-br from-white via-white to-brand-50/80 p-5 shadow-panel sm:p-8 lg:p-10 dark:border-white/10 dark:from-zinc-900/85 dark:via-zinc-900/75 dark:to-zinc-900/40">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="bg-dot-grid absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_72%)] dark:opacity-20" />
+          <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-brand-200/60 blur-3xl dark:bg-brand-900/25" />
+          <div className="absolute -bottom-40 left-1/3 h-72 w-72 rounded-full bg-indigo-200/50 blur-3xl dark:bg-indigo-900/15" />
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-600 via-rose-400 to-amber-300" />
+        </div>
 
         <div className="relative max-w-4xl animate-fade-up">
           <div className="flex flex-wrap items-center gap-2">

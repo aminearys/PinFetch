@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Power } from 'lucide-react';
 import { api } from '@/lib/api';
 
@@ -22,6 +23,12 @@ export function ShutdownButton({ className = '' }: { className?: string }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [confirming]);
 
+  useEffect(() => {
+    if (!stopped) return undefined;
+    const timer = window.setTimeout(() => window.location.reload(), 800);
+    return () => window.clearTimeout(timer);
+  }, [stopped]);
+
   if (stopped) {
     return (
       <div
@@ -30,7 +37,8 @@ export function ShutdownButton({ className = '' }: { className?: string }) {
       >
         <p className="text-sm font-semibold text-red-800 dark:text-red-200">PinFetch is stopped.</p>
         <p className="mt-1 text-xs leading-relaxed text-red-700 dark:text-red-300">
-          Close this tab. To start again, run launch-windows.bat.
+          PinFetch is stopped. The page will reload now.
+          To start again, run launch-windows.bat.
         </p>
       </div>
     );
@@ -73,7 +81,8 @@ export function ShutdownButton({ className = '' }: { className?: string }) {
         Shut down
       </button>
 
-      {confirming && (
+      {confirming &&
+        createPortal(
         <div
           className="fixed inset-0 z-[70] flex items-center justify-center bg-zinc-950/50 p-4 backdrop-blur-sm"
           role="presentation"
@@ -120,8 +129,9 @@ export function ShutdownButton({ className = '' }: { className?: string }) {
               </button>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </>
   );
 }
