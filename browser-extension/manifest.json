@@ -1,0 +1,95 @@
+{
+  "manifest_version": 3,
+  "name": "PinFetch Browser Collector",
+  "version": "1.14.0",
+  "description": "Collect pins from Pinterest in your browser and send them to your local PinFetch app. Opens a front Pinterest search tab, scrolls automatically, and saves pictures and videos live to the gallery. No API key needed.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "alarms"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://127.0.0.1:8787/*",
+      "http://localhost:8787/*"
+    ]
+  },
+  "host_permissions": [
+    "http://127.0.0.1:8787/*",
+    "http://localhost:8787/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "search-intercept.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "matches": [
+        "https://pinterest.com/*",
+        "https://*.pinterest.com/*",
+        "https://*.pinterest.co.uk/*",
+        "https://*.pinterest.ca/*",
+        "https://*.pinterest.com.au/*",
+        "https://*.pinterest.de/*",
+        "https://*.pinterest.fr/*",
+        "https://*.pinterest.es/*",
+        "https://*.pinterest.it/*",
+        "https://*.pinterest.nl/*",
+        "https://*.pinterest.co.kr/*",
+        "https://*.pinterest.jp/*",
+        "https://*.pinterest.com.mx/*",
+        "https://*.pinterest.se/*",
+        "https://*.pinterest.dk/*",
+        "https://*.pinterest.at/*",
+        "https://*.pinterest.ch/*",
+        "https://*.pinterest.pt/*",
+        "https://*.pinterest.com.br/*",
+        "https://*.pinterest.ph/*",
+        "https://*.pinterest.co/*"
+      ]
+    },
+    {
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start",
+      "matches": [
+        "http://127.0.0.1:8787/*",
+        "http://localhost:8787/*"
+      ]
+    },
+    {
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "matches": [
+        "https://pinterest.com/*",
+        "https://*.pinterest.com/*",
+        "https://*.pinterest.co.uk/*",
+        "https://*.pinterest.ca/*",
+        "https://*.pinterest.com.au/*",
+        "https://*.pinterest.de/*",
+        "https://*.pinterest.fr/*",
+        "https://*.pinterest.es/*",
+        "https://*.pinterest.it/*",
+        "https://*.pinterest.nl/*",
+        "https://*.pinterest.co.kr/*",
+        "https://*.pinterest.jp/*",
+        "https://*.pinterest.com.mx/*",
+        "https://*.pinterest.se/*",
+        "https://*.pinterest.dk/*",
+        "https://*.pinterest.at/*",
+        "https://*.pinterest.ch/*",
+        "https://*.pinterest.pt/*",
+        "https://*.pinterest.com.br/*",
+        "https://*.pinterest.ph/*",
+        "https://*.pinterest.co/*"
+      ]
+    }
+  ]
+}

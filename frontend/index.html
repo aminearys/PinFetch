@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PinFetch — a local-first Pinterest bulk image downloader." />
+    <meta name="author" content="Med.amine Ansar" />
+    <meta name="theme-color" content="#e60023" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>PinFetch — Bulk Pinterest Downloader</title>
+    <script>
+      // Apply the cached theme before first paint to avoid a light/dark flash.
+      try {
+        var savedTheme = localStorage.getItem('pinfetch-theme') || 'system';
+        var prefersDark = savedTheme === 'dark' || (savedTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (prefersDark) document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = prefersDark ? 'dark' : 'light';
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

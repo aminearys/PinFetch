@@ -1,0 +1,42 @@
+PinFetch - Quick Start
+======================
+
+PinFetch by Med.amine Ansar.
+
+PinFetch saves Pinterest images and videos to this computer.
+No account, API key, or payment is needed.
+
+1. Keep this folder in a place you can find, such as Documents\PinFetch.
+2. Double-click "Start PinFetch.bat".
+   PinFetch starts and opens in your web browser.
+   Keep the black PinFetch window open while you use the app.
+3. Install the browser extension once:
+   a. In your browser, open:
+      - Opera:  opera://extensions
+      - Chrome: chrome://extensions
+      - Edge:   edge://extensions
+   b. Turn on "Developer mode".
+   c. Click "Load unpacked" (or "Load unpacked extension").
+   d. Select the "browser-extension" folder inside this PinFetch folder.
+4. Go to PinFetch in your browser.
+   Type a search on Home and press "Search & collect".
+   A Pinterest tab opens and the extension collects pins for you.
+5. Pick images in Gallery, then download them.
+
+To stop PinFetch:
+- Click "Shut down" in PinFetch, or close the black PinFetch window.
+
+To start PinFetch again later:
+- Double-click "Start PinFetch.bat" again.
+
+Notes:
+- You do not need to install Node.js. PinFetch includes what it needs.
+- If Windows Firewall asks, click Cancel. PinFetch only runs on this computer.
+- If the browser page does not open, wait 5 seconds and open:
+  http://127.0.0.1:8787
+- Your database and settings stay in the "data" folder inside this folder.
+- Do not delete the "runtime", "dist", "node_modules", or "browser-extension" folders.
+- Reload the extension on the browser extensions page after you update PinFetch.
+
+Only download content you have the right to use.
+Respect Pinterest's terms, and do not bypass logins, CAPTCHAs, or rate limits.
