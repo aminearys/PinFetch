@@ -1,12 +1,12 @@
-# PinFetch — Pinterest Bulk Image Downloader
+# PinFetch — Pinterest Bulk Image & Video Downloader
 
 By Med.amine Ansar.
 
-PinFetch is a local-first web app for collecting and downloading Pinterest images in bulk. Type what you want to find. PinFetch opens a new Pinterest tab, the free browser extension scrolls the tab, collects the pins, and stops when there are no more results. You then pick images in PinFetch and download them to a folder on your computer.
+PinFetch is a local-first web app for collecting and downloading Pinterest images and videos in bulk. Type what you want to find. PinFetch opens a new Pinterest tab, the free browser extension scrolls the tab, collects the pins, and stops when there are no more results. You then pick images and videos in PinFetch and download them to a folder on your computer.
 
 There is no API key, no payment, and no PinFetch quota. All work happens on your computer: the app runs on `127.0.0.1`, the database stays local, and the extension only reads the Pinterest page open in your own browser.
 
-> Respect Pinterest's terms and copyright. Only download images you have the right to use. PinFetch does not bypass logins, CAPTCHAs, rate limits, or other access controls.
+> Respect Pinterest's terms and copyright. Only download images and videos you have the right to use. PinFetch does not bypass logins, CAPTCHAs, rate limits, or other access controls.
 
 ---
 
@@ -15,7 +15,7 @@ There is no API key, no payment, and no PinFetch quota. All work happens on your
 1. **Search box (Home page).** You type a search, for example `home decor`.
 2. **New tab.** PinFetch opens `https://www.pinterest.com/search/pins/?q=<your search>&pinfetch=1` in a new tab.
 3. **Extension collects.** The PinFetch Browser Collector extension sees the `pinfetch=1` flag. It scrolls the Pinterest page to the bottom, reads the pin cards, sends new pins to the local PinFetch server (`POST /api/imports`) as batches appear, and stops when no new pins appear after several more scrolls.
-4. **Pick and download.** Collected pins appear in PinFetch (Home recent sessions, Gallery). You select images and download them with the bulk download engine.
+4. **Pick and download.** Collected pins appear in PinFetch (Home recent sessions, Gallery). You select images and videos and download them with the bulk download engine.
 
 The extension **button is still available on any Pinterest page**: open a search, board, or profile page yourself and click **Collect pins**. The panel has an optional **Max pins** field (blank means collect all). The value is saved in the extension, and the server also enforces the "Maximum images per scan" setting.
 
@@ -32,31 +32,32 @@ The server never crawls `pinterest.com`. The extension only reads the page in yo
 - Duplicate pin IDs and image URLs are skipped. Repeated searches add only new pins to the same collection.
 - Runs only on the pages you open, and respects logins and CAPTCHAs: if Pinterest asks you to log in, collection stops with a clear message.
 
-### Smart image detection
+### Smart media detection
 - Prefers original-quality image URLs (`/originals/`) found on the page; falls back to the largest visible image variant.
-- Supports JPG, JPEG, PNG, and WebP. The file extension in the image URL decides the format.
+- Detects video pins (MP4) and keeps the video file URL and its poster thumbnail.
+- Supports JPG, JPEG, PNG, WebP, and MP4 video. The file extension in the URL decides the format.
 - Ignores avatars (`_RS` variants, board thumbnails), tracking/UI assets, GIFs, unsupported formats, and images smaller than 32 px.
 - Applies your minimum width and height settings to new collections, and reports filtered images in the scan stats.
 
 ### Gallery
 - Responsive masonry-style grid with lazy-loaded thumbnails and incremental rendering (60 cards at a time, plus a "Show more" fallback).
-- Selection checkboxes: pick individual images, select all matching the current filters, deselect all, and invert selection.
-- Filters: minimum width, minimum height, and format.
+- Selection checkboxes: pick individual images and videos, select all matching the current filters, deselect all, and invert selection.
+- Filters: media type (All, Images, Videos), minimum width, minimum height, and format.
 - Sorting: discovery order, highest resolution, or lowest resolution.
 - Quality badge (`Original` or `Largest`), resolution, format, download status, and a link to the source pin.
-- Larger preview modal with metadata, Escape/backdrop close, "Download this image", and selection toggle.
+- Larger preview modal with metadata, Escape/backdrop close, "Download this image" (or video preview with playback), and selection toggle.
 
 ### Bulk download engine
-- Download selected images or all collected images with one click.
+- Download selected images and videos or all collected items with one click.
 - Runs asynchronously with a configurable concurrency from 1 to 16.
 - Streams progress to disk and reports per-item and overall progress.
 - Automatic retries (up to 3 attempts with backoff) for temporary network errors, HTTP 5xx, 408, and timeouts.
 - Verifies downloaded files against their format signature before marking them complete.
-- Failure isolation: broken images do not crash or stop the rest of the batch.
-- Skips duplicate images already saved by earlier jobs (when automatic duplicate detection is on).
+- Failure isolation: broken files do not crash or stop the rest of the batch.
+- Skips duplicate items already saved by earlier jobs (when automatic duplicate detection is on).
 - Safe filenames and collision handling (adds `-2`, `-3`, ... instead of overwriting).
 - Pause, resume, and cancel at any time. Retry failed, cancelled, or interrupted jobs later.
-- Optional ZIP archive of the downloaded images for a job.
+- Optional ZIP archive of the downloaded files for a job.
 - Persistent history that survives restarts. Jobs that were running when the app closed are marked interrupted and can be retried.
 
 ### Download manager
@@ -156,7 +157,7 @@ Other scripts:
 
 1. **Search on Home.** Type what you want to find (up to 200 characters) and press **Search & collect**. A new Pinterest tab opens with that search.
 2. **Watch it collect.** The extension scrolls the Pinterest tab and sends pins to PinFetch in batches. On the Pinterest tab, the panel shows the count and a link to the collection. On PinFetch, recent sessions appear on Home. Keep the Pinterest tab open while it collects.
-3. **Choose images in the gallery.** Use checkboxes, Select all, Invert selection, Deselect all, filters, and sort. Open the preview modal for a larger view.
+3. **Choose images and videos in the gallery.** Use checkboxes, Select all, Invert selection, Deselect all, filters, and sort. Open the preview modal for a larger view.
 4. **Download.** Press **Download selected** or **Download all**. Tick **ZIP archive** first if you also want a `.zip` of the completed files. PinFetch takes you to the Downloads page.
 5. **Manage downloads.** Pause, resume, cancel, retry failed/cancelled jobs, inspect per-item errors, and open the destination folder. You can return to any job from the job history.
 
@@ -176,8 +177,8 @@ Copy `.env.example` to `.env` and edit it, or set environment variables. Setting
 | `PINF_DOWNLOAD_DIR` | `%USERPROFILE%\Downloads\PinFetch` | Default download folder before the user changes it in Settings. |
 | `PINF_WEB_DIR` | auto-detected | Folder with the built frontend (`dist/web`). |
 | `PINF_RETRY_BASE_DELAY_MS` | `500` | Base delay for exponential backoff between retries in the download engine. |
-| `PINF_DOWNLOAD_TIMEOUT_MS` | `120000` | Per-attempt image download timeout in milliseconds. |
-| `PINF_ALLOW_PRIVATE_IMAGE_HOSTS` | `0` | Set to `1` only for local testing to allow the image proxy to fetch private/localhost image URLs. Keep off in normal use. |
+| `PINF_DOWNLOAD_TIMEOUT_MS` | `120000` | Per-attempt download timeout in milliseconds. |
+| `PINF_ALLOW_PRIVATE_IMAGE_HOSTS` | `0` | Set to `1` only for local testing to allow the media proxy to fetch private/localhost image or video URLs. Keep off in normal use. |
 
 `PINF_DATA_DIR`, `PINF_DOWNLOAD_DIR`, and `PINF_ALLOW_PRIVATE_IMAGE_HOSTS` are useful for running a throwaway test instance without touching your real data.
 
@@ -245,7 +246,7 @@ frontend/                      React 19 + TypeScript + Tailwind CSS + Vite
     types.ts                   Public DTO types shared with the UI
 
 backend/                       Node.js + TypeScript + Express 5
-  api/routes.ts                REST API and image proxy
+  api/routes.ts                REST API, media proxy, and video proxy
   app.ts / server.ts           App factory, wiring, startup, graceful shutdown
   config.ts                    Environment configuration
   db/database.ts               SQLite connection and schema
@@ -281,6 +282,7 @@ All endpoints are under `/api` and bind to `127.0.0.1` by default.
 - `POST /downloads`, `GET /downloads`, `GET /downloads/:id`, `GET /downloads/:id/items`, `POST /downloads/:id/pause`, `/resume`, `/cancel`, `/retry`
 - `POST /system/open-folder`
 - `GET /image-proxy?url=...` — server-side preview fetcher with an HTTP(S) allowlist and private-address blocking (localhost/private addresses require `PINF_ALLOW_PRIVATE_IMAGE_HOSTS=1`, intended for local tests only)
+- `GET /video-proxy?url=...` — server-side video preview fetcher; converts HLS or other input to MP4 with `ffmpeg` and caches it under `data/video-cache`
 
 ---
 
@@ -333,7 +335,7 @@ Data and downloads stay outside the program files: the database is in `data` ins
 - Collection depends on what Pinterest shows in your browser tab. PinFetch cannot return images the page does not load, and it will not bypass a Pinterest login, CAPTCHA, or rate limit.
 - PinFetch is not affiliated with Pinterest.
 - Pinterest page markup can change. If pins stop being found, the extension panel reports what it found; adjust the selectors in `browser-extension/content.js`.
-- Images belong to their respective owners. Check copyright and license terms before reusing downloaded images.
+- Images and videos belong to their respective owners. Check copyright and license terms before reusing downloaded files.
 - Scans and downloads are intended for personal, local use on your own computer. Keep the server bound to `127.0.0.1`; the API has no remote authentication.
 - Very large jobs are stored in SQLite and rendered in pages (gallery 60 cards at a time; download items up to 500 per view). The engine streams files to disk rather than holding them in memory.
 

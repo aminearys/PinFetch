@@ -2,7 +2,7 @@
   "name": "pinfetch",
   "version": "1.0.0",
   "private": true,
-  "description": "PinFetch — a local Pinterest bulk downloader collected by the browser extension.",
+  "description": "PinFetch — a local Pinterest bulk downloader for images and videos, collected by the browser extension.",
   "author": "Med.amine Ansar",
   "type": "module",
   "main": "dist/backend/server.js",
